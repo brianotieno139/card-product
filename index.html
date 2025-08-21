@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+</div>
+</div>
+</article>
+
+
+<!-- Card 3 -->
+<article class="card" tabindex="0" style="--delay: 240ms">
+<div class="media">
+<img src="https://picsum.photos/seed/mouse/800/600" alt="Ergonomic mouse" loading="lazy" />
+</div>
+<div class="content">
+<h3 class="title">Pulse Ergo Mouse</h3>
+<p class="desc">Precision optical sensor with customizable DPI and soft-touch finish for long workdays.</p>
+<div class="row">
+<span class="price">$59</span>
+<button class="btn" type="button">Add to Cart</button>
+</div>
+</div>
+</article>
+</section>
+</div>
+
+
+<script>
+// ---------- Theme toggle with localStorage ----------
+const root = document.documentElement;
+const btn = document.getElementById('themeToggle');
+const label = document.getElementById('themeLabel');
+const sun = document.getElementById('sun');
+const moon = document.getElementById('moon');
+
+
+const saved = localStorage.getItem('theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const initial = saved || (prefersDark ? 'dark' : 'light');
+setTheme(initial);
+
+
+btn.addEventListener('click', () => {
+const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+setTheme(next);
+localStorage.setItem('theme', next);
+});
+
+
+function setTheme(mode) {
+root.setAttribute('data-theme', mode);
+label.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+if (mode === 'dark') { sun.style.display = 'none'; moon.style.display = 'inline-block'; }
+else { sun.style.display = 'inline-block'; moon.style.display = 'none'; }
+}
+
+
+// ---------- Fade-in on scroll (IntersectionObserver) ----------
+const cards = document.querySelectorAll('.card');
+const io = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const el = entry.target;
+const delay = parseInt(getComputedStyle(el).getPropertyValue('--delay')) || 0;
+el.style.transitionDelay = delay + 'ms';
+el.classList.add('reveal');
+io.unobserve(el);
+}
+});
+}, { threshold: 0.2 });
+
+
+cards.forEach(c => io.observe(c));
+
+
+// ---------- Nice-to-have: keyboard users can trigger hover-like feel ----------
+cards.forEach(card => {
+card.addEventListener('focus', () => card.classList.add('reveal'));
+});
+</script>
+</body>
+</html>
